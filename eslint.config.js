@@ -36,6 +36,12 @@ export default defineConfig(
         files: ['**/*.svelte'],
         languageOptions: { parserOptions: { parser: ts.parser, svelteConfig } },
     },
+    {
+        // Plain browser script shared by the docs pages; not part of the TypeScript project.
+        files: ['docs/**/*.js'],
+        extends: [ts.configs.disableTypeChecked],
+        languageOptions: { globals: globals.browser, sourceType: 'script' },
+    },
     prettier,
     svelte.configs.prettier,
 );

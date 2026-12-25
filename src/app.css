@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* The docs pages have their own stylesheet; keep their words out of the app's CSS. */
+@source not '../docs';
 
 @layer base {
     body {
