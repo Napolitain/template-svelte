@@ -7,6 +7,9 @@ Project records: [decisions](docs/decisions.md), [architecture](docs/architectur
 Minimal Svelte 5 frontend with TypeScript, Vite, Tailwind CSS and pnpm. Hooks via
 [prek](https://prek.j178.dev), matching the other [templates](https://github.com/Napolitain/templates).
 
+Review the [permissions](docs/security.html#permissions) a new feature or dependency
+needs. The browser owns this process. This template runs no native Linux sandbox.
+
 ```text
 src/App.svelte     UI and Svelte state
 src/lib/           reusable TypeScript logic and components

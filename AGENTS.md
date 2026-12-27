@@ -27,6 +27,21 @@ Usually prefer lower-level APIs, or ones low-level enough for the task: they ten
 be more powerful and flexible. At the start of each project, ask the user which level
 of abstraction they want.
 
+## Application Security Policy
+
+Design applications and CLIs to give up unnecessary permissions by default.
+When adding a feature or dependency, review which files, network connections,
+devices and subprocesses it needs. Keep restrictions easy to extend, change or
+remove. Apply them inside the executable as early as practical. Importing a
+library must never restrict its caller.
+
+On Linux, prefer direct Landlock syscalls and libseccomp where the project owns
+a native process. Keep working protections if a feature is unavailable. Report
+the effective restrictions through opt-in diagnostics only. Test allowed and
+denied operations and document remaining access in `docs/security.html`.
+Code in the same process shares its remaining permissions and any data it has
+already received.
+
 ## Project Records Policy
 
 The project's records live in `docs/`. Read them before planning a change and
