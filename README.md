@@ -59,8 +59,8 @@ On NixOS, optionally point `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` at a compatible
 
 ## Checks
 
-Browser tests start their own preview on port 4173. If another project uses it,
-set `PLAYWRIGHT_PORT` to an available port, for example `export PLAYWRIGHT_PORT=4181`.
+Browser tests start their own preview on port 4182. If another project uses it,
+set `PLAYWRIGHT_PORT` to an available port, for example `export PLAYWRIGHT_PORT=4282`.
 
 ```sh
 pnpm verify                        # formatting, lint, types, coverage, build, browser

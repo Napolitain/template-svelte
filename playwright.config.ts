@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = Number(process.env.PLAYWRIGHT_PORT ?? 4173);
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 4182);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error('PLAYWRIGHT_PORT must be an integer from 1 to 65535');
 }
