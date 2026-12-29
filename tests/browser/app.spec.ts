@@ -27,3 +27,17 @@ test.describe('without JavaScript', () => {
         await expect(page.getByRole('textbox')).toBeHidden();
     });
 });
+
+test('serves a tab icon and plain-text crawler rules', async ({ page }) => {
+    await page.goto('/');
+    const href = await page.locator('link[rel="icon"]').getAttribute('href', { timeout: 3000 });
+    if (!href) throw new Error('Missing icon URL');
+    const icon = await page.request.get(href);
+    expect(icon.ok()).toBe(true);
+    expect(icon.headers()['content-type']).toMatch(/^image\//);
+
+    const rules = await page.request.get('/robots.txt');
+    expect(rules.ok()).toBe(true);
+    expect(rules.headers()['content-type']).toMatch(/^text\/plain/);
+    expect(await rules.text()).toMatch(/^User-agent:\s*\S+/im);
+});
