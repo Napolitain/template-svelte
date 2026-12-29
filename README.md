@@ -129,6 +129,29 @@ element to a renderer, returning a synchronous cleanup function. Keep frame
 state and GPU resources local to the renderer. Update reactive state only when
 the interface needs to reflect a change.
 
+### Rich rendering options
+
+Keep the core task usable while adding effects. This is **progressive enhancement**.
+For example, the postcard still shows a sunset when the renderer cannot load.
+Keep text and controls in HTML when a canvas fills the window.
+
+- The [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API)
+  gives scripts playback control over element animations, including seeking and reversing.
+- [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) supports complex
+  rendering and parallel computation on the graphics processing unit (GPU). Check for
+  support in a secure context, handle device loss and provide a simpler rendering path.
+- A [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API)
+  runs heavy computation away from the main thread. A worker can also draw via
+  [OffscreenCanvas](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas).
+  Check support before transferring a canvas, measure message overhead and
+  terminate the worker on teardown.
+- [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly) can reuse
+  compiled code for workloads such as geometry processing. Measure download,
+  initialization and data transfer costs against a TypeScript implementation.
+
+These are options for future projects. Review the [security policy](docs/security.html#permissions)
+before adding new sources, workers or compiled modules.
+
 ## Browser coverage
 
 The required Playwright suite runs in Chromium. It includes an axe accessibility
@@ -150,6 +173,30 @@ long text reflows from 2560 down to 320 CSS pixels without horizontal scrolling.
 The narrow width models a 1280-pixel window at 400% zoom. Also try real browser
 zoom and a physical touch screen. Only Chromium uses
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
+
+## Visual review
+
+Review the running production page and its screenshots for every interface
+change. Follow the [visual quality policy](AGENTS.md#visual-quality-policy).
+The optional [Playwright comparisons](https://playwright.dev/docs/test-snapshots)
+catch unintended changes to a reviewed image, also called a **baseline**.
+
+```sh
+pnpm test:visual     # build and compare without changing baselines
+pnpm visual:update   # deliberately create or replace local platform baselines
+```
+
+[The four views](tests/visual/postcard.spec.ts) cover phone, tablet, desktop
+and ultrawide layouts. Reduced motion keeps the reflections still. The tablet
+view includes a wrapped greeting and keyboard focus. Check live motion separately.
+
+The included [references](tests/visual/reference/darwin) use Playwright Chromium
+on macOS (`darwin`). Keep the operating system, fonts and browser version consistent.
+Missing references fail the comparison. On a new platform, capture with
+`pnpm visual:update`, inspect every image under `tests/visual/reference/` and
+rerun `pnpm test:visual`. When a comparison fails, inspect the actual image and
+difference in `test-results/` before fixing the page or accepting a deliberate
+design change. Commit only reviewed images with synthetic data.
 
 ## Web performance
 

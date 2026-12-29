@@ -224,6 +224,12 @@
                     engines exercise the page and simulate touch, high pixel density and resizing.
                     This command runs separately from hooks and continuous integration.
                 </p>
+                <p>
+                    For visual review (D-021), <code>pnpm test:visual</code> compares four
+                    reduced-motion Chromium views with platform references. Playwright writes
+                    failures to <code>test-results/</code>. Only the explicit
+                    <code>pnpm visual:update</code> command refreshes references.
+                </p>
             </section>
             <section class="prose" aria-labelledby="lighthouse">
                 <h2 id="lighthouse">Optional Lighthouse audit</h2>

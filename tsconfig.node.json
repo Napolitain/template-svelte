@@ -12,6 +12,7 @@
         "*.config.js",
         "tests/browser/**/*.ts",
         "tests/devices/**/*.ts",
+        "tests/visual/**/*.ts",
         "tools/**/*.ts"
     ]
 }

@@ -35,23 +35,41 @@ Usually prefer lower-level APIs, or ones low-level enough for the task: they ten
 be more powerful and flexible. At the start of each project, ask the user which level
 of abstraction they want.
 
-## Visual Design Policy
+## Visual Quality Policy
 
 At the start of UI work, ask the user what the experience should look and feel like,
 how much motion and interaction they want, and whether graphics should fill a region
 or the whole viewport. Revisit this when a new visual direction would help. Offer a
 concrete idea tied to the task. Use preferences the user has already given.
 
-You can use SVG, CSS or Web Animations, Canvas 2D, WebGL 2 and full-screen canvas
-rendering whenever useful. Rich interactive graphics can be the main interface.
-Choose the technique that best serves the design. The small starter example sets
-no limit on visual ambition. Discuss important library choices with the user.
+Pick an art direction that fits the audience and task. Use visual hierarchy to
+make the primary action clear. Consider design tokens (named colors, spacing and
+type sizes), fluid typography and microinteractions that confirm user actions.
+Choose a style for the project. The postcard is just an example.
+
+You can use SVG, CSS, the Web Animations API, Canvas 2D, WebGL 2, WebGPU and
+full-screen canvas rendering whenever useful. Consider Web Workers, OffscreenCanvas
+or WebAssembly when profiling justifies them. See the [graphics guide](README.md#graphics).
+Use progressive enhancement so core tasks still work without advanced effects.
+Rich interactive graphics can be the main interface. Discuss important library
+choices with the user.
 
 Keep text and controls accessible, including keyboard and touch interaction. Offer
 a still or usable fallback and respect reduced motion. For continuous animation,
 provide a pause control, stop drawing when hidden or off screen, and release
 listeners, frame callbacks, workers and GPU resources on teardown. Check the
 result on a phone and a desktop, including resize and unavailable graphics APIs.
+
+Before signing off on UI changes, open the built page and inspect actual
+screenshots at phone, tablet, desktop and ultrawide sizes. Check composition,
+type, spacing, contrast, clipping and long text. Exercise applicable empty,
+loading, error, hover and keyboard focus states. Try zoom and touch, watch
+motion in the running page and verify the reduced-motion experience. Fix issues
+and recheck. Report what you inspected and any limits of emulation.
+
+Visual review is required. The [screenshot comparison](README.md#visual-review)
+is optional and local. Inspect differences before intentionally updating
+reference images. Never replace a reference just to clear a failing comparison.
 
 ## Browser Security Policy
 
