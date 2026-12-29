@@ -7,5 +7,11 @@
         "moduleResolution": "NodeNext",
         "allowImportingTsExtensions": true
     },
-    "include": ["*.config.ts", "*.config.js", "tests/browser/**/*.ts", "tools/**/*.ts"]
+    "include": [
+        "*.config.ts",
+        "*.config.js",
+        "tests/browser/**/*.ts",
+        "tests/devices/**/*.ts",
+        "tools/**/*.ts"
+    ]
 }

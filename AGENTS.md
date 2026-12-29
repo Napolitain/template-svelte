@@ -202,7 +202,9 @@ Hooks always run: the pre-commit stage fixes ESLint/Prettier issues and checks
 Svelte/TypeScript; pre-push checks types, unit coverage, production build and
 Playwright browser tests. `pnpm verify` is the full non-autofixing alternative.
 Use `pnpm test` for focused unit tests. Run `pnpm build` before invoking
-`pnpm test:browser` directly.
+`pnpm test:browser` directly. Chromium and automated accessibility checks with
+axe are required. The optional local `pnpm test:engines` also exercises Firefox,
+WebKit and the device scenarios in `tests/devices/`. See the [setup](README.md#browser-coverage).
 
 Keep reusable logic in `src/lib/`, unit/property tests in `tests/unit/` and
 browser scenarios in `tests/browser/`. Preserve strict types, accessibility

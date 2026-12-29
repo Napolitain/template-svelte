@@ -260,6 +260,13 @@
                     <code>pnpm audit</code> after changing the lockfile. A frozen install reproduces
                     the selected versions even if a new advisory affects them.
                 </p>
+                <h2>Browser tests</h2>
+                <p>
+                    Playwright runs axe inside the test page to inspect its content (D-020). These
+                    development tools do not ship with the page. Use synthetic data. Failure traces
+                    and screenshots in <code>test-results/</code> can capture inputs and network
+                    traffic. Review them before sharing.
+                </p>
                 <h2>Local performance reports</h2>
                 <p>
                     The optional Lighthouse audit starts Vite on the loopback interface and opens

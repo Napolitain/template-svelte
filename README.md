@@ -129,6 +129,28 @@ element to a renderer, returning a synchronous cleanup function. Keep frame
 state and GPU resources local to the renderer. Update reactive state only when
 the interface needs to reflect a change.
 
+## Browser coverage
+
+The required Playwright suite runs in Chromium. It includes an axe accessibility
+scan of a narrow screen with a long greeting. Inspect keyboard navigation, focus,
+screen reader announcements and motion controls manually too.
+
+For broader local coverage, install the two additional Playwright browsers on a
+supported system. The optional Linux Nix shell provides only Chromium.
+
+```sh
+pnpm exec playwright install firefox webkit
+pnpm test:engines
+```
+
+This optional command builds the site and runs the browser tests plus
+[device scenarios](tests/devices/layout.spec.ts) in Chromium, Firefox and WebKit.
+It simulates touch and a 3× pixel density, changes orientation and checks that
+long text reflows from 2560 down to 320 CSS pixels without horizontal scrolling.
+The narrow width models a 1280-pixel window at 400% zoom. Also try real browser
+zoom and a physical touch screen. Only Chromium uses
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
+
 ## Web performance
 
 Aim for **100/100 in each of four Lighthouse categories** on mobile and

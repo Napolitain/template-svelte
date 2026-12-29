@@ -21,9 +21,11 @@
         "test:watch": "vitest",
         "test:coverage": "vitest run --coverage",
         "test:browser": "playwright test",
+        "test:engines": "pnpm build && playwright test --config playwright.engines.config.ts",
         "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm test:coverage && pnpm build && pnpm test:browser"
     },
     "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
         "@eslint/js": "^10.0.1",
         "@playwright/test": "^1.63.0",
         "@sveltejs/vite-plugin-svelte": "^7.3.1",

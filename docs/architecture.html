@@ -87,7 +87,7 @@
                                 "column": 2,
                                 "row": 3,
                                 "kind": "gate",
-                                "detail": "tests/browser/ checks the production site in Chromium, including controls and the fallback image."
+                                "detail": "tests/browser/ runs in Chromium, including an axe accessibility scan. The optional local suite adds Firefox, WebKit and tests/devices/."
                             },
                             {
                                 "id": "controller",
@@ -208,13 +208,22 @@
                                     {
                                         "from": "prove",
                                         "to": "main",
-                                        "text": "Checks text handling, motion, keyboard controls and the still image when Canvas is unavailable."
+                                        "text": "Checks text handling, motion, keyboard controls and the still image when Canvas is unavailable. Runs axe on the narrow layout."
                                     }
                                 ]
                             }
                         ]
                     }
                 </script>
+            </section>
+            <section class="prose" aria-labelledby="review">
+                <h2 id="review">Local browser checks</h2>
+                <p>
+                    <code>pnpm test:engines</code> (D-020) builds the site, starts the same local
+                    preview as the required Chromium suite and adds Firefox and WebKit. All three
+                    engines exercise the page and simulate touch, high pixel density and resizing.
+                    This command runs separately from hooks and continuous integration.
+                </p>
             </section>
             <section class="prose" aria-labelledby="lighthouse">
                 <h2 id="lighthouse">Optional Lighthouse audit</h2>

@@ -1,3 +1,4 @@
+import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test('updates the greeting and restores the default when cleared', async ({ page }) => {
@@ -15,6 +16,18 @@ test('updates the greeting and restores the default when cleared', async ({ page
 
     await page.getByLabel('Your name').clear();
     await expect(page.getByRole('status')).toHaveText('Hello, world!');
+});
+
+test('fits a narrow screen and passes automated accessibility checks', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.getByLabel('Your name').fill('LongName'.repeat(6));
+    await expect(page.getByRole('button')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        360,
+    );
+    const results = await new AxeBuilder({ page }).analyze();
+    expect(results.violations).toEqual([]);
 });
 
 test.describe('without JavaScript', () => {
