@@ -252,6 +252,14 @@
                     default and offer seccomp as an opt-in. The development server and build tools
                     have their usual host permissions.
                 </p>
+                <h2>Development dependencies</h2>
+                <p>
+                    Keep the Vite development server on loopback. The lockfile refresh on 2026-12-29
+                    moved Vite from 8.3.1 to 8.4.6 and updated the lint tooling to resolve
+                    advisories in cross-spawn, minimatch, semver and postcss-selector-parser. Run
+                    <code>pnpm audit</code> after changing the lockfile. A frozen install reproduces
+                    the selected versions even if a new advisory affects them.
+                </p>
                 <h2>Known gaps</h2>
                 <div class="table">
                     <table>
