@@ -247,10 +247,10 @@
                     adjust or remove (D-011).
                 </p>
                 <p>
-                    JavaScript on this page cannot apply Landlock or seccomp to the browser. D-012
-                    through D-014 apply to any future native Linux entry point. Use Landlock by
-                    default and offer seccomp as an opt-in. The development server and build tools
-                    have their usual host permissions.
+                    Keep secrets out of browser code and public assets. Values exposed through
+                    <code>VITE_</code> can reach anyone who loads the page. Build tools and the
+                    development server run with the permissions of the account that starts them.
+                    Keep development services local and publish only <code>dist/</code>.
                 </p>
                 <h2>Development dependencies</h2>
                 <p>

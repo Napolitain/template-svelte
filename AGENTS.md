@@ -53,22 +53,21 @@ provide a pause control, stop drawing when hidden or off screen, and release
 listeners, frame callbacks, workers and GPU resources on teardown. Check the
 result on a phone and a desktop, including resize and unavailable graphics APIs.
 
-## Application Security Policy
+## Browser Security Policy
 
-Design applications and CLIs to give up unnecessary permissions by default.
-Review which files, network connections, devices and subprocesses each feature
-and dependency needs. Keep restrictions easy to extend, change or remove.
-Apply them inside the executable as early as practical, before starting workers.
-Importing a library must never restrict its caller.
+Keep the page's access to user data, storage, devices and network services as
+small as the feature allows. Request device permissions only when needed and
+keep the interface usable if access is denied. Review third-party scripts as
+code that can read the page. Loading a module later gives it no isolation.
 
-For native Linux applications, enable Landlock by default and keep seccomp
-opt-in. Prefer the project's language, direct Landlock syscalls and libseccomp
-for filters. In Rust, use the Landlock maintainers' safe crate and check its ABI
-support. Keep working protections if a layer is unavailable. Report status only
-through opt-in diagnostics. Test allowed and denied operations and document
-remaining access in `docs/security.html`. Restrictions limit the damage a
-compromised dependency can do after setup. It can still access data and
-permissions shared with the host process.
+Use Svelte text interpolation for untrusted values. Avoid `{@html}` for
+untrusted input. This starter ships without a Content Security Policy (CSP).
+When deploying, review which sources the site needs and configure a restrictive
+CSP response header at the host. Test allowed and blocked behavior there.
+
+Keep secrets out of client code, public assets and `VITE_` variables. Review
+build tools separately because they run with developer or build runner access.
+Document new data flows, permissions and remaining risks in `docs/security.html`.
 
 ## Project Records Policy
 
@@ -106,14 +105,12 @@ mark plans as planned. Never put secrets or exploitable details in these files.
 Use the repository's existing build, lint and test commands. Add meaningful
 regression tests for bug fixes and cover new behavior, boundaries and failure
 paths. Prefer observable behavior over tests that duplicate implementation.
-Use the existing property and mutation testing tools where they help validate
-invariants or expose weak assertions.
+Use fast-check for property tests when a rule should hold across many inputs.
+No mutation testing tool is configured in this starter.
 
-Run focused checks while iterating. Before committing code, run the affected
-template's pre-commit and pre-push gates and the relevant build, including the
-release build when compilation, packaging or performance is affected. Review
-autofixes and rerun affected checks after the final edit. Run configured manual
-mutation checks when changing critical logic or assessing test quality.
+Run focused checks while iterating. Before committing code, run both hook stages
+from this template. The pre-push checks build the production site and run browser
+tests against it. Review autofixes and rerun affected checks after the final edit.
 
 For documentation-only changes, verify commands and paths against the actual
 configuration, check formatting and links, and run hooks on the changed files.
@@ -129,30 +126,16 @@ Never report an unrun check as passing.
 
 ## Performance Policy
 
-Treat performance as part of design, alongside correctness and maintainability.
-Consider algorithmic cost, allocations, data layout, I/O, concurrency, dependency
-weight and build cost. Prefer efficient supported options, but justify tradeoffs
-with evidence and avoid speculative complexity.
+Measure real user journeys on the production build. Before optimizing, define
+the page, device, data, baseline and success metric. Profile loading, typing,
+scrolling and animation in browser developer tools to find the bottleneck.
+Check the cost of scripts, images, fonts and third-party requests. For graphics,
+measure frame time, memory use and idle work when the scene is out of view.
 
-Before optimization, establish the workload, baseline and success metric. Clarify
-missing latency, throughput, memory, startup or resource constraints with the user
-when they affect the approach. Profile to identify the bottleneck, then compare
-baseline and candidate on representative inputs using the same toolchain,
-dependencies, flags and environment.
-
-Use optimized production builds for performance measurements and test their
-correctness. Keep debug, coverage and instrumentation overhead out of the final
-comparison. Use repeated runs and appropriate warmups; record variability, relevant
-tail latency, peak memory, output size and build cost. Preserve reproducible
-commands and results, and report regressions as well as gains. A greeting or
-pipeline smoke test is not evidence of an application speedup.
-
-Keep profile-guided optimization optional. Separate training inputs from evaluation
-inputs, regenerate profiles after relevant source/toolchain/workload changes, and
-check the final optimized artifact. Use only modes supported by this template.
-Retain the baseline when gains are within noise or violate agreed constraints.
-Respect host resource limits and run competing benchmarks or profiling builds
-serially.
+Compare repeated runs under the same browser, device, cache and network
+conditions. Run performance tests serially. Report the commands, variation,
+tradeoffs and regressions. Keep the baseline when differences are within noise.
+Check that changes preserve visual quality, accessibility and interaction.
 
 ## Commit Message Policy
 
@@ -214,14 +197,4 @@ Keep reusable logic in `src/lib/`, unit/property tests in `tests/unit/` and
 browser scenarios in `tests/browser/`. Preserve strict types, accessibility
 checks, complexity limits (10 cyclomatic, 15 cognitive) and the 80% per-metric
 coverage gates for library TypeScript. Unit coverage does not establish UI
-correctness; exercise changed user flows in the browser. `VITE_` values are
-public and must not contain secrets.
-
-## Template Performance Guidance
-
-Measure representative user journeys against `pnpm build` plus `pnpm preview`.
-Compare loading, interaction latency, asset size and memory under consistent
-browser, device, network and data conditions. Inspect browser profiles before
-adding caching, dependencies or reactive complexity. This frontend has no native
-PGO/AutoFDO/Propeller build mode; browser CPU/coverage profiles are not Vite
-optimization inputs.
+correctness; exercise changed user flows in the browser.

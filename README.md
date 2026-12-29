@@ -7,8 +7,10 @@ Project records: [decisions](docs/decisions.md), [architecture](docs/architectur
 Minimal Svelte 5 frontend with TypeScript, Vite, Tailwind CSS and pnpm. Hooks via
 [prek](https://prek.j178.dev), matching the other [templates](https://github.com/Napolitain/templates).
 
-Review the [permissions](docs/security.html#permissions) a new feature or dependency
-needs. The browser owns this process. This template runs no native Linux sandbox.
+Review [browser permissions](docs/security.html#permissions) for each new feature
+or dependency. Svelte escapes interpolated text. Keep untrusted values out of
+`{@html}`. The starter ships without a Content Security Policy (CSP). Configure
+one at the host to restrict which scripts and other resources the page may load.
 
 ```text
 src/App.svelte     UI and Svelte state
@@ -124,16 +126,10 @@ element to a renderer, returning a synchronous cleanup function. Keep frame
 state and GPU resources local to the renderer. Update reactive state only when
 the interface needs to reflect a change.
 
-## Profile-guided optimization
+## Web performance
 
-No instrumentation-PGO, sampling/AutoFDO or Propeller/relinking build mode is
-provided for this frontend. [Vite's production build](https://vite.dev/guide/build.html)
-emits JavaScript/CSS/assets, not a native application binary with compiler/linker
-profile inputs. Browser JavaScript engines optimize code at runtime; CPU or V8
-coverage profiles do not become inputs to `pnpm build`.
-
-Use browser performance tools to measure representative user journeys against
-`pnpm build` + `pnpm preview`, including loading, interaction latency and realistic
-data sizes. Compare repeated runs under the same browser/device/network settings.
-Optimizing the browser or Node runtime itself is a separate toolchain project;
-WebAssembly/native modules would also need their own compiler-specific workflow.
+Use `pnpm build` and `pnpm preview` to profile the production site in browser
+developer tools. Compare repeated visits under the same conditions. Inspect
+network requests, layout changes and long tasks while loading the page,
+typing a name and pausing the reflections. Check frame timing during motion
+and verify that drawing stops when the scene leaves the screen.
