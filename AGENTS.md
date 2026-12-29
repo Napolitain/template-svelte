@@ -126,6 +126,17 @@ Never report an unrun check as passing.
 
 ## Performance Policy
 
+Aim for 100/100 in all four selected Lighthouse categories on mobile and desktop. Run
+`pnpm lighthouse` and `pnpm lighthouse --desktop` when assessing performance.
+Report the three runs and median for Performance, Accessibility, Best Practices
+and Search Engine Optimization (SEO). These are design targets. Keep the audit
+separate from push checks and continuous integration.
+
+Use the [metric guide](README.md#web-performance) to interpret First Contentful
+Paint, Speed Index, Largest Contentful Paint, Total Blocking Time and Cumulative
+Layout Shift. Check real visitors' Core Web Vitals separately when data exists.
+A navigation audit cannot measure Interaction to Next Paint for real users.
+
 Measure real user journeys on the production build. Before optimizing, define
 the page, device, data, baseline and success metric. Profile loading, typing,
 scrolling and animation in browser developer tools to find the bottleneck.

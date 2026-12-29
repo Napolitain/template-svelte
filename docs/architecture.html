@@ -216,6 +216,18 @@
                     }
                 </script>
             </section>
+            <section class="prose" aria-labelledby="lighthouse">
+                <h2 id="lighthouse">Optional Lighthouse audit</h2>
+                <p>
+                    <code>pnpm lighthouse</code> builds the page and runs
+                    <code>tools/lighthouse.ts</code> (D-019). The tool serves
+                    <code>dist/</code> locally and runs three consecutive Chromium page loads. It
+                    prints a median for each score and metric, saves individual reports outside the
+                    site and closes the browser and preview. Use <code>--desktop</code> for a
+                    desktop run. The default is simulated mobile. This audit runs independently of
+                    the checks below.
+                </p>
+            </section>
             <section class="diagram" aria-labelledby="delivery">
                 <h2 id="delivery">From edit to main</h2>
                 <p>What a change goes through before it is accepted.</p>

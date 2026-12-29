@@ -29,7 +29,7 @@ export default defineConfig(
     },
     { files: ['src/**'], languageOptions: { globals: globals.browser } },
     {
-        files: ['*.config.{ts,js}', 'tests/**'],
+        files: ['*.config.{ts,js}', 'tests/**', 'tools/**'],
         languageOptions: { globals: globals.node },
     },
     {

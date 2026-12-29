@@ -131,8 +131,63 @@ the interface needs to reflect a change.
 
 ## Web performance
 
-Use `pnpm build` and `pnpm preview` to profile the production site in browser
-developer tools. Compare repeated visits under the same conditions. Inspect
-network requests, layout changes and long tasks while loading the page,
-typing a name and pausing the reflections. Check frame timing during motion
-and verify that drawing stops when the scene leaves the screen.
+Aim for **100/100 in each of four Lighthouse categories** on mobile and
+desktop. The targets are Performance, Accessibility, Best Practices and Search Engine
+Optimization (SEO). Investigate a shortfall before trading away functionality
+or visual quality. A perfect automated score still needs manual checks with a
+keyboard, assistive technology and a real phone.
+
+After [setup](#start), run either command from the project root.
+
+```sh
+pnpm lighthouse             # simulated mobile
+pnpm lighthouse --desktop   # desktop
+```
+
+Each command builds the site, starts a local Vite preview on a free port and
+audits the home page three times in Chromium. It prints each result and the
+median (the middle value) for each row. Find individual reports under
+`.cache/lighthouse/mobile/` or `.cache/lighthouse/desktop/`.
+Open `run-1.report.html` to inspect the first run. The matching
+`run-1.report.json` contains the measurements. The next run for that profile
+replaces those reports.
+
+This is an optional diagnostic. Low scores do not fail the command. Build,
+browser and audit errors do. The command runs separately from `pnpm verify`,
+Git hooks and continuous integration (CI).
+
+The site serves a [tab icon](public/favicon.svg) and [crawler rules](public/robots.txt).
+Replace the icon and review crawling before deployment. Crawler instructions
+do not protect private content.
+
+### Read the performance score
+
+[Lighthouse scoring](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring)
+combines five measurements. The table shows the weights in Lighthouse 13.9.1.
+Lower measurements are better. The device columns show the values for a
+**90-point individual metric score** in this version. Use them to diagnose
+slowdowns. Clearing these thresholds does not guarantee a perfect score.
+
+| Measurement                    | Weight |   Mobile |  Desktop | What it tells you                                                  |
+| ------------------------------ | -----: | -------: | -------: | ------------------------------------------------------------------ |
+| First Contentful Paint (FCP)   |    10% | 1,800 ms |   934 ms | When the first text or image appears                               |
+| Speed Index (SI)               |    10% | 3,387 ms | 1,311 ms | How quickly the visible page fills in                              |
+| Largest Contentful Paint (LCP) |    25% | 2,500 ms | 1,200 ms | When the largest visible image or text block renders               |
+| Total Blocking Time (TBT)      |    30% |   200 ms |   150 ms | Time beyond 50 ms in long main-thread tasks after FCP              |
+| Cumulative Layout Shift (CLS)  |    25% |      0.1 |      0.1 | How much visible content shifts unexpectedly, scored without units |
+
+Times are in milliseconds (ms). Open the browser's Performance panel
+on `pnpm preview` after a build. Record a page load and try typing a name,
+scrolling and pausing the reflections. Inspect long tasks, layout shifts and
+frame timing. Repeat under the same device, network and cache conditions,
+one run at a time. Compare the spread and any regressions.
+
+### Check real visits
+
+[Core Web Vitals](https://web.dev/articles/vitals) measure the experience of
+real visitors. Aim for LCP ≤ 2.5 seconds, Interaction to Next Paint (INP)
+≤ 200 ms and CLS ≤ 0.1. INP measures how long the page takes to show the
+result of an interaction. Check the 75th percentile for each metric separately
+on mobile and desktop, meaning at least 75% of visits with that measurement
+meet its target. A simulated page load can flag blocking work through TBT.
+It cannot establish field INP or a pass for real visitors.

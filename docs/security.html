@@ -260,6 +260,14 @@
                     <code>pnpm audit</code> after changing the lockfile. A frozen install reproduces
                     the selected versions even if a new advisory affects them.
                 </p>
+                <h2>Local performance reports</h2>
+                <p>
+                    The optional Lighthouse audit starts Vite on the loopback interface and opens
+                    the built home page in Chromium. The page can still request external resources
+                    if a project adds them. Reports under <code>.cache/lighthouse/</code> can
+                    include screenshots and request addresses. Keep them out of source control and
+                    deployment. Review them before sharing.
+                </p>
                 <h2>Known gaps</h2>
                 <div class="table">
                     <table>
