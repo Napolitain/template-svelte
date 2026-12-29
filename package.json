@@ -12,6 +12,7 @@
         "build": "vite build",
         "preview": "vite preview",
         "lighthouse": "pnpm build && node tools/lighthouse.ts",
+        "measure": "pnpm build && node tools/measure.ts",
         "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p tsconfig.node.json",
         "lint": "eslint . --max-warnings 0",
         "lint:fix": "eslint . --fix --max-warnings 0",

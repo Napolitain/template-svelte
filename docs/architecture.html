@@ -230,6 +230,13 @@
                     failures to <code>test-results/</code>. Only the explicit
                     <code>pnpm visual:update</code> command refreshes references.
                 </p>
+                <p>
+                    <code>pnpm measure</code> (D-022) starts a separate local production preview on
+                    a free port. Playwright samples three Chromium pages in sequence.
+                    <code>tools/measure.ts</code> observes animation callbacks during playback and
+                    after Pause. It prints load, heap and timing measurements to the terminal. The
+                    starter ships no measurement code to visitors.
+                </p>
             </section>
             <section class="prose" aria-labelledby="lighthouse">
                 <h2 id="lighthouse">Optional Lighthouse audit</h2>

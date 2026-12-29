@@ -271,6 +271,11 @@
                 </p>
                 <h2>Local performance reports</h2>
                 <p>
+                    <code>pnpm measure</code> instruments the local test page and reads heap usage
+                    through Chromium's debugging interface. It uses fresh browser contexts and
+                    prints numeric results locally. Keep this tooling separate from deployments.
+                </p>
+                <p>
                     The optional Lighthouse audit starts Vite on the loopback interface and opens
                     the built home page in Chromium. The page can still request external resources
                     if a project adds them. Reports under <code>.cache/lighthouse/</code> can

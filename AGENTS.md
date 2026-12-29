@@ -142,6 +142,25 @@ explicitly accepts that verification gap. Record exact commands, results and
 limitations; distinguish static review, local tests, builds, CI and runtime proof.
 Never report an unrun check as passing.
 
+## Rendering Performance Policy
+
+At project start, ask which devices, displays, networks and interactions matter
+and whether to set [performance budgets](README.md#rendering-budgets) for script
+and image size, memory, startup, input response and sustained motion. Agree on
+targets per project and device. Record the workload and how to measure it.
+60 and 120 frames per second are examples, never universal requirements.
+
+Reserve space for media and aim for zero unexpected layout shifts. Check frame
+pacing (consistency of frame intervals) during interaction. Budget time for input,
+layout, painting and compositing. If a device struggles, try adaptive quality,
+such as reducing pixel density or particle count. Keep text and controls sharp.
+Avoid idle redraws. Check paused, off-screen and hidden scenes.
+
+Use `pnpm measure` for optional local diagnostics of the postcard. Confirm
+animation quality on target hardware. Headless measurements alone cannot prove
+smooth delivery to a display. Keep numeric budgets out of required checks
+unless the user requests enforcement.
+
 ## Performance Policy
 
 Aim for 100/100 in all four selected Lighthouse categories on mobile and desktop. Run

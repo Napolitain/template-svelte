@@ -198,6 +198,56 @@ rerun `pnpm test:visual`. When a comparison fails, inspect the actual image and
 difference in `test-results/` before fixing the page or accepting a deliberate
 design change. Commit only reviewed images with synthetic data.
 
+## Rendering budgets
+
+At project start, agree on the important journeys, devices, displays and network
+conditions. A **performance budget** is a limit you choose for a given workload.
+Record the baseline and any agreed targets with the project decisions.
+
+| Area        | What to measure on the target device                                       |
+| ----------- | -------------------------------------------------------------------------- |
+| Transfer    | Compressed JavaScript and image bytes at first load and after lazy loading |
+| Startup     | Time to first content, main content and the first usable control           |
+| Interaction | Time from a tap or keystroke to visible feedback during motion             |
+| Memory      | Peak usage and retained memory after repeated navigation or scene changes  |
+| Motion      | Frame intervals during input, slow frames and work while idle              |
+
+**Frame pacing** describes how evenly frames arrive. At 60 frames per second
+(fps) the whole browser has about 16.67 milliseconds per frame. At 120 fps it
+has 8.33 milliseconds. Choose targets for the experience and display. Leave time
+for layout and painting. Use [animation timestamps](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)
+to keep movement independent of refresh rate. Aim for zero unexpected layout
+shifts, reserve space for artwork and stop continuous drawing when idle.
+
+If profiling shows missed frames, try adaptive quality. For example, reduce
+reflection count or cap the canvas resolution on a dense screen. Keep controls
+legible, compare before and after, and check that motion still feels intentional.
+
+### Measure the postcard
+
+Run `pnpm measure` locally after [setup](#start). It builds the site, starts
+a preview on a free loopback port and opens three fresh pages in headless
+Chromium, one at a time. Each run samples three seconds of motion at 1440 × 900,
+then counts callbacks for one second after Pause. It prints results and applies
+no score threshold.
+
+- `scriptBytes` and `imageBytes` sum [encoded response bodies](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/encodedBodySize)
+  by file extension through playback. Inline assets and headers are excluded.
+  Compression on the deployed host may differ.
+- `fcpMs` is First Contentful Paint in milliseconds, or `null` if unavailable.
+  `heapBytes` is a single sample of used JavaScript heap memory. Measure peak
+  process and graphics memory separately.
+- `intervals` counts gaps between distinct page animation callback timestamps.
+  `p50Ms` and `p95Ms` use the 50th and 95th percentiles. At least 95% of
+  intervals are at or below the latter value before rounding. Check `maxMs`
+  for a single long stall. Expect zero `pausedCallbacks` on this postcard.
+
+The tool observes page `requestAnimationFrame` callbacks. It cannot count frames
+shown by a physical display or track animation in a worker. Confirm pacing,
+memory and input latency in a real device trace. Adapt [the scenario](tools/measure.ts)
+when replacing the postcard or its controls. This optional diagnostic runs
+separately from hooks and continuous integration.
+
 ## Web performance
 
 Aim for **100/100 in each of four Lighthouse categories** on mobile and
