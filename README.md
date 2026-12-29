@@ -13,6 +13,9 @@ needs. The browser owns this process. This template runs no native Linux sandbox
 ```text
 src/App.svelte     UI and Svelte state
 src/lib/           reusable TypeScript logic and components
+src/motion.ts      visibility, playback controls and cleanup
+src/water.ts       optional Canvas 2D reflections
+public/coast.svg   a still image that works without the renderer
 tests/unit/        Vitest examples, including a fast-check property
 tests/browser/     Playwright tests against the production build
 ```
@@ -84,6 +87,42 @@ static host to serve `dist/`. Add routing, server APIs or deployment configurati
 The starter uses Svelte 5 `$state`/`$derived`, a labeled input and a live greeting. Replace the
 example and its tests when starting your project. No environment variables are required;
 Vite variables prefixed with `VITE_` are public browser values and must not contain secrets.
+
+## Graphics
+
+Ask what the user wants to see and interact with. A graphic can be a small detail,
+a full-screen experience or the entire working surface of an application.
+
+| Technique    | A good fit                                                                         |
+| ------------ | ---------------------------------------------------------------------------------- |
+| HTML and CSS | Text, forms, layout, focus, transitions and simple motion                          |
+| SVG          | Scalable illustrations, diagrams and charts with individually addressable elements |
+| Canvas 2D    | Freehand drawing, particles, animated traces and many marks repainted each frame   |
+| WebGL 2      | 3D scenes, shader effects, image processing or large batches of geometry           |
+
+Use CSS keyframes or the Web Animations API to animate an element. Use
+`requestAnimationFrame` for a continuous simulation. A viewport-sized canvas can use
+`100dvh` with HTML controls above it. Resize the drawing buffer with its container,
+budget pixels on dense displays and test keyboard, touch and orientation changes.
+
+For [WebGL 2](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices),
+request `getContext('webgl2')` on a fresh canvas. Handle failure and context loss,
+rebuild resources after restoration and delete GPU objects on teardown. Keep the
+still image or an accessible alternative available. Load a rendering library only
+if the project needs one. No WebGL library ships with this example.
+
+[App.svelte](src/App.svelte) keeps the postcard visible while
+[the motion controller](src/motion.ts) waits for the canvas to enter view. It then
+loads [the renderer](src/water.ts) to draw reflections over the SVG. A manual choice
+overrides the motion preference for this page. The controller pauses hidden or
+off-screen scenes and cleans up on unmount. If JavaScript is disabled, `index.html`
+shows the same SVG and a greeting.
+
+Use Svelte for declarative UI state and controls. Use `bind:this` and
+[`onMount`](https://svelte.dev/docs/svelte/lifecycle-hooks) to connect a DOM
+element to a renderer, returning a synchronous cleanup function. Keep frame
+state and GPU resources local to the renderer. Update reactive state only when
+the interface needs to reflect a change.
 
 ## Profile-guided optimization
 

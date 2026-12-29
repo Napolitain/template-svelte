@@ -3,10 +3,23 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="A minimal Svelte and TypeScript starter." />
-        <title>Svelte template</title>
+        <meta name="description" content="A seaside greeting built with Svelte and TypeScript." />
+        <title>Postcard · Svelte template</title>
+        <link rel="stylesheet" href="/src/app.css" />
     </head>
     <body>
+        <noscript>
+            <main class="mx-auto max-w-5xl px-6 py-10 sm:px-12">
+                <img
+                    src="/coast.svg"
+                    alt="The sun sets over a sailboat and a pine-covered coast."
+                    width="1000"
+                    height="450"
+                    class="w-full"
+                />
+                <h1 class="mt-6 font-serif text-5xl">Hello, world!</h1>
+            </main>
+        </noscript>
         <div id="app"></div>
         <script type="module" src="/src/main.ts"></script>
     </body>

@@ -1,9 +1,36 @@
-@import 'tailwindcss';
-/* The docs pages have their own stylesheet; keep their words out of the app's CSS. */
-@source not '../docs';
+@import 'tailwindcss' source(none);
+
+@source '../index.html';
+@source './';
 
 @layer base {
     body {
-        @apply bg-slate-50 text-slate-900;
+        background: #faf8f1;
+        color: #112e42;
     }
+
+    :focus-visible {
+        outline: 2px solid #006bb3;
+        outline-offset: 4px;
+    }
+}
+
+#motion {
+    min-width: 6rem;
+    cursor: pointer;
+}
+
+#motion::before {
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.7rem;
+    margin-right: 0.5rem;
+    border-inline: 3px solid;
+    content: '';
+}
+
+#motion[data-paused]::before {
+    border: solid transparent;
+    border-width: 0.35rem 0 0.35rem 0.6rem;
+    border-left-color: currentcolor;
 }

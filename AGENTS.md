@@ -27,6 +27,24 @@ Usually prefer lower-level APIs, or ones low-level enough for the task: they ten
 be more powerful and flexible. At the start of each project, ask the user which level
 of abstraction they want.
 
+## Visual Design Policy
+
+At the start of UI work, ask the user what the experience should look and feel like,
+how much motion and interaction they want, and whether graphics should fill a region
+or the whole viewport. Revisit this when a new visual direction would help. Offer a
+concrete idea tied to the task. Use preferences the user has already given.
+
+You can use SVG, CSS or Web Animations, Canvas 2D, WebGL 2 and full-screen canvas
+rendering whenever useful. Rich interactive graphics can be the main interface.
+Choose the technique that best serves the design. The small starter example sets
+no limit on visual ambition. Discuss important library choices with the user.
+
+Keep text and controls accessible, including keyboard and touch interaction. Offer
+a still or usable fallback and respect reduced motion. For continuous animation,
+provide a pause control, stop drawing when hidden or off screen, and release
+listeners, frame callbacks, workers and GPU resources on teardown. Check the
+result on a phone and a desktop, including resize and unavailable graphics APIs.
+
 ## Application Security Policy
 
 Design applications and CLIs to give up unnecessary permissions by default.

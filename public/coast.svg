@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
+    <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#f8a275"/>
+            <stop offset="1" stop-color="#ffdf9a"/>
+        </linearGradient>
+        <linearGradient id="sea" x2="0" y2="1">
+            <stop stop-color="#5197aa"/>
+            <stop offset="1" stop-color="#145278"/>
+        </linearGradient>
+        <path id="pine" d="M0 0l-6 22 3-2-7 16 4-2-9 19 13-3v12h4V50l13 3-9-19 4 2-7-16 3 2Z"/>
+    </defs>
+    <path fill="url(#sky)" d="M0 0H1000V270H0Z"/>
+    <circle cx="620" cy="191" r="67" fill="#fff5c3"/>
+    <path fill="#ffe1ad" d="M65 70h139l-36-5-7-4h-35l-15 5Zm667 48h268v-15l-80 5-23-8h-50l-17 10Zm-274 72h116l70-5-50-1-26-6h-46l-17 6Z"/>
+    <path fill="#cf8067" d="M0 100l118 45 26-5 60 14 29-8 54 28 29-1 75 29 36 1 36 18 115 49H0Zm674 170 67-36 37-6 82-47 32-1 65-48 43-6v144Z"/>
+    <path fill="#966274" d="M0 120l62 9 44 31 54 19 53 5 88 37 63 8 103 41H0Zm780 150 50-37 59-10 38-41 73-25v113Z"/>
+    <path fill="#474969" d="M0 152l70 26 52 34 71 4 95 36 65 18H0Zm827 118 48-16 43-34 34-8 48-25v83Z"/>
+    <path fill="url(#sea)" d="M0 270H1000V450H0Z"/>
+    <path fill="#ffcb87" d="M536 270h168l-87 5Zm10 11h133l-32 4Zm48 15h107l-66 3Zm-47 17h74l-10 3Zm73 16h67l-30 3Z"/>
+    <g fill="#102f46">
+        <path d="M0 161l29 28 48 10 54 60 46 2 45 23 43 7 28 14H0Z"/>
+        <use href="#pine" transform="translate(22 69) scale(2.6)"/>
+        <use href="#pine" transform="translate(60 131) scale(1.7)"/>
+        <use href="#pine" transform="translate(91 183) scale(1.2)"/>
+        <use href="#pine" transform="translate(120 195) scale(1.3)"/>
+        <use href="#pine" transform="translate(151 223) scale(.8)"/>
+        <use href="#pine" transform="translate(172 231) scale(.7)"/>
+        <use href="#pine" transform="translate(207 253) scale(.5)"/>
+        <path d="M283 305 244 299H0v53l65-16 45 2 43-14 40-2 17-8Zm603-27 56-23 58-38v61Z"/>
+        <use href="#pine" transform="translate(949 215) scale(.8)"/>
+        <use href="#pine" transform="translate(977 192) scale(1.1)"/>
+        <use href="#pine" transform="translate(998 169) scale(1.4)"/>
+        <path d="M340 105q9-2 17 4 3-9 15-12-10 6-14 17-8-7-18-9Zm58-19q6-1 12 4 4-8 11-8-6 3-10 12-6-6-13-8Zm-15 39q6-3 12 1 4-6 12-7-8 4-11 11-6-5-13-5Z"/>
+    </g>
+    <path fill="#164465" d="M0 397l123-7 58 7-74 5Zm3-35 179-10 76 8-147 5Zm260-44 97-3 21 4Zm492-9 151-10 94 4v9Zm-67 81 140-5 65 6-140 6Z"/>
+    <path fill="#fff8d8" d="M431 332h-42q29-32 42-83Zm5-68v68h28Z"/>
+    <path stroke="#102f46" stroke-width="2" d="M433 245v93"/>
+    <path fill="#ec582d" d="M431 246l-20 8h20Z"/>
+    <path fill="#102f46" d="M381 336h92l-16 10h-63Zm34 17h42l-16 2-1 4h15l-14 6-10 16-6-16-23-4 14-1Z"/>
+</svg>

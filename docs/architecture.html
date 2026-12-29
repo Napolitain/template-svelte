@@ -17,8 +17,9 @@
             <div class="prose">
                 <h1>Architecture</h1>
                 <p>
-                    How this project is built and how data moves through it. The program is a small
-                    greeting for now; replace the first diagram as the project grows.
+                    How this project is built and how data moves through it. A greeting and an
+                    optional animated illustration share the page. Select a flow to follow the input
+                    or the drawing process.
                 </p>
                 <p>
                     Reasons for design choices belong in <a href="decisions.md">decisions.md</a>.
@@ -62,7 +63,7 @@
                                 "column": 1,
                                 "row": 2,
                                 "kind": "code",
-                                "detail": "The status paragraph in the browser. Svelte escapes interpolated text."
+                                "detail": "The live region announces the greeting. The illustration has a text alternative."
                             },
                             {
                                 "id": "dev",
@@ -78,7 +79,7 @@
                                 "column": 3,
                                 "row": 3,
                                 "kind": "gate",
-                                "detail": "tests/unit/greet.test.ts: examples and properties."
+                                "detail": "tests/unit/ covers the greeting and animation clock, including pauses and repeated starts."
                             },
                             {
                                 "id": "prove",
@@ -86,7 +87,23 @@
                                 "column": 2,
                                 "row": 3,
                                 "kind": "gate",
-                                "detail": "tests/browser/app.spec.ts drives the production build in Chromium."
+                                "detail": "tests/browser/ checks the production site in Chromium, including controls and the fallback image."
+                            },
+                            {
+                                "id": "controller",
+                                "label": "Motion controls",
+                                "column": 2,
+                                "row": 2,
+                                "kind": "code",
+                                "detail": "src/motion.ts watches visibility, reduced motion and the play or pause button."
+                            },
+                            {
+                                "id": "water",
+                                "label": "Canvas 2D",
+                                "column": 3,
+                                "row": 2,
+                                "kind": "code",
+                                "detail": "src/water.ts draws reflections over public/coast.svg. src/lib/loop.ts tracks elapsed playback time."
                             }
                         ],
                         "groups": [
@@ -99,7 +116,7 @@
                             {
                                 "id": "full",
                                 "label": "Full flow",
-                                "include": ["run", "test", "prove"]
+                                "include": ["run", "draw", "test", "prove"]
                             },
                             {
                                 "id": "run",
@@ -123,12 +140,43 @@
                                     {
                                         "from": "main",
                                         "to": "out",
-                                        "text": "Svelte updates the status paragraph, with the text escaped."
+                                        "text": "Svelte updates the heading inside the live region and escapes the text."
                                     },
                                     {
                                         "from": "out",
                                         "to": "user",
                                         "text": "The greeting is visible."
+                                    }
+                                ]
+                            },
+                            {
+                                "id": "draw",
+                                "label": "Animate the water",
+                                "steps": [
+                                    {
+                                        "from": "main",
+                                        "to": "controller",
+                                        "text": "Observe the canvas. Leave the SVG visible even if the renderer never starts."
+                                    },
+                                    {
+                                        "from": "controller",
+                                        "to": "water",
+                                        "text": "Load the renderer when visible. If Canvas 2D is unavailable, keep the static scene and hide the control."
+                                    },
+                                    {
+                                        "from": "water",
+                                        "to": "out",
+                                        "text": "Draw reflections in the lower part of the illustration. Scale the buffer when it resizes."
+                                    },
+                                    {
+                                        "from": "user",
+                                        "to": "controller",
+                                        "text": "Play or pause overrides the system motion preference for this page."
+                                    },
+                                    {
+                                        "from": "controller",
+                                        "to": "water",
+                                        "text": "Stop requesting frames while paused, off screen or in a hidden tab. Release observers and callbacks on teardown."
                                     }
                                 ]
                             },
@@ -160,7 +208,7 @@
                                     {
                                         "from": "prove",
                                         "to": "main",
-                                        "text": "Types names, including HTML, and checks the greeting shown."
+                                        "text": "Checks text handling, motion, keyboard controls and the still image when Canvas is unavailable."
                                     }
                                 ]
                             }

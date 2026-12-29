@@ -238,9 +238,13 @@
                 </div>
                 <h2 id="permissions">Application permissions</h2>
                 <p>
-                    The greeting runs in a browser and needs no device permissions or API calls.
-                    Review access to browser data, devices and network services when adding a
-                    dependency. Keep defaults easy for developers to adjust or remove (D-011).
+                    The greeting and animation run in the browser. The name stays on the page. The
+                    browser loads an SVG and a local rendering module. Canvas 2D draws decorative
+                    reflections and needs no device permissions or network API calls. The renderer
+                    shares the page's access to the DOM, including the name field. Lazy loading
+                    gives it no security isolation. Review access to browser data, devices and
+                    network services when adding a dependency. Keep defaults easy for developers to
+                    adjust or remove (D-011).
                 </p>
                 <p>
                     JavaScript on this page cannot apply Landlock or seccomp to the browser. D-012
