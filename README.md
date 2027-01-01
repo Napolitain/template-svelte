@@ -83,6 +83,9 @@ prek run -a --hook-stage pre-push   # types, coverage, build, browser
 - Coverage: V8, minimum 80% each for statements, branches, functions and lines in `src/lib/**/*.ts`,
   including untested files. The report is in `coverage/index.html`. This measures TypeScript logic;
   UI behavior is exercised separately by Playwright.
+- For optional **mutation testing**, [StrykerJS](https://stryker-mutator.io/docs/stryker-js/vitest-runner/)
+  makes small changes to TypeScript code and reruns Vitest to see which changes the tests catch.
+  This starter leaves StrykerJS uninstalled. No hook or continuous integration job requires it.
 - CI: frozen dependency install and the same pre-commit/pre-push hooks on GitHub Actions.
 
 Use `pnpm build` to generate `dist/` and `pnpm preview` to inspect it locally. Run `pnpm build`

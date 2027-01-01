@@ -124,7 +124,8 @@ Use the repository's existing build, lint and test commands. Add meaningful
 regression tests for bug fixes and cover new behavior, boundaries and failure
 paths. Prefer observable behavior over tests that duplicate implementation.
 Use fast-check for property tests when a rule should hold across many inputs.
-No mutation testing tool is configured in this starter.
+StrykerJS is an optional tool for mutation testing with Vitest. This starter
+leaves it uninstalled and keeps it out of hooks and continuous integration.
 
 Run focused checks while iterating. Before committing code, run both hook stages
 from this template. The pre-push checks build the production site and run browser
